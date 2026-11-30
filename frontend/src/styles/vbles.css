@@ -1,4 +1,3 @@
-
 :root {
     --colorFondo: rgb(23, 23, 25);
     --colorFondoFaq: rgb(18, 26, 15);
@@ -6,6 +5,17 @@
     --verdeClaroTextos : rgba(84, 241, 98);
 
      --colorFondoGestor: rgb(255,255,255);
+
+    --grafito: #151618;
+    --claro: #f2f3ef;
+    --tinta: #17181a;
+    --textoClaro: #f2f3ef;
+    --textoClaroSuave: #c3c6bf;
+    --lineaClara: #d3d6ce;
+    --lineaOscura: #34373a;
+    --verdeOscuro: #1d6b26;
+    --fuenteTitulos: 'Barlow Condensed', sans-serif;
+    --fuenteTexto: 'Barlow', sans-serif;
 }
 
 [data-theme="dark"] {

@@ -1,482 +1,400 @@
-/* Estilos de la landing (PaginaInicial).
-   Todo usa clases, no etiquetas: en React los CSS se cargan para toda la
-   aplicación, así que una regla como "section" o "a:hover" también cambiaría el
-   gestor (y las del gestor cambiaban la landing).
-   Cada sección fija border: 0 y border-radius: 0 para anular la regla global
-   "section" de features/estilos.css (borde gris y esquinas redondeadas).
-   scroll-margin-top deja lugar para la barra fija al saltar desde el menú. */
-
-/* ===================== Inicio (components/Inicio/Inicio.jsx) ===================== */
-
-.section1 {
-    position: relative;
-    display: flex;
-    align-items: center;
-    min-height: 90vh;
-    min-height: 90svh;
-    overflow: hidden;
-    border: 0;
-    border-radius: 0;
-    background-color: var(--colorFondo);
+.seccion {
+    padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+    scroll-margin-top: 4.5rem;
 }
 
-/* La foto se desvanece abajo para unirse con el fondo oscuro. */
-.section1__fondo {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 30% center;
-    -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+.seccion--oscura {
+    background-color: var(--grafito);
+    color: var(--textoClaro);
 }
 
-.section1__contenido {
-    position: relative;
-    z-index: 1;
-    width: 50%;
-    padding: 90px 50px 50px;
-    box-sizing: border-box;
+.seccion--clara {
+    background-color: var(--claro);
+    color: var(--tinta);
 }
 
-.section1__titulo {
+.seccion--pegada {
+    padding-top: 0;
+}
+
+.seccion__titulo {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+
+.seccion__bajada {
+    max-width: 60ch;
+    margin: 0 0 1rem;
+    font-size: 1.15rem;
+    line-height: 1.55;
+}
+
+.seccion--oscura .seccion__bajada {
+    color: var(--textoClaroSuave);
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    min-height: min(46rem, calc(100svh - 4.5rem));
+    scroll-margin-top: 4.5rem;
+}
+
+.hero__texto {
+    align-self: center;
+    padding: 3rem clamp(1.25rem, 4.5vw, 4.5rem);
+}
+
+.hero__titulo {
     margin: 0;
-    font-size: inherit;
+    font-size: clamp(2.75rem, 5.6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    text-transform: uppercase;
+    text-wrap: balance;
 }
 
-.text1,
-.text2 {
-    display: block;
-    font-weight: bold;
-    line-height: 1.15;
+.hero__destacado {
+    color: var(--colorBoton);
 }
 
-.text1 {
-    font-size: clamp(2rem, 4vw, 3rem);
-    color: rgb(238, 238, 238);
+.hero__bajada {
+    max-width: 44ch;
+    margin: 1.25rem 0 0;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    color: var(--textoClaroSuave);
 }
 
-.text2 {
-    font-size: clamp(1.4rem, 2.8vw, 2rem);
-    color: rgb(19, 235, 19);
-}
-
-.section1__descripcion {
-    margin: 1rem 0 0;
-    font-size: 1.1rem;
-    color: rgb(238, 238, 238);
-}
-
-.section1__boton {
+.hero__boton {
     margin-top: 2rem;
 }
 
-@media (max-width: 750px) {
-    .section1 {
-        /* Al quitar el 0.75 de opacidad, el fondo será oscuro sólido y no dejará ver el body blanco de atrás */
-        background: linear-gradient(to bottom, rgb(16, 16, 17), var(--colorFondoFaq) 100%);
-    }
-
-    .section1__fondo {
-        opacity: 0.2;
-        object-position: 38% center;
-    }
-
-    .section1__contenido {
-        width: 100%;
-        padding: 90px 20px 40px;
-    }
+.hero__datos {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--lineaOscura);
+    color: var(--textoClaroSuave);
 }
 
-/* ===================== Servicios (components/ServiceCards) ===================== */
-
-.servicios {
-    display: block;
-    padding: 4rem 1.25rem;
-    border: 0;
-    border-radius: 0;
-    background-color: #0a0a0a;
-    color: #ffffff;
-    scroll-margin-top: 65px;
-}
-
-.services-container {
-    width: min(100%, 1400px);
-    margin: 0 auto;
-}
-
-.services-heading {
-    margin-bottom: 2.5rem;
-    text-align: center;
-}
-
-.titulo-servicios {
-    color: rgb(31, 233, 31); /* Verde neón */
-    font-weight: bold;
-    text-transform: uppercase;
-    font-size: 2.5rem;
-}
-
-.subtitulo-servicios {
-    color: #aaaaaa;
-    font-size: 1.1rem;
-}
-
-/* Carrusel: una fila con scroll-snap. En el celular se desliza con el dedo
-   y en desktop se usan las flechas, que avanzan de a una tarjeta. */
-.servicios-pista {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: clamp(260px, 28vw, 340px);
-    gap: 1.25rem;
-    justify-content: start;
-    margin: 0;
-    padding: 0 0 1rem;
-    list-style: none;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: thin;
-    scrollbar-color: var(--colorBoton) #161616;
-}
-
-.servicio-slide {
+.hero__marco {
     position: relative;
-    aspect-ratio: 4 / 5;
     overflow: hidden;
-    border-radius: 12px;
-    background-color: #161616;
-    scroll-snap-align: start;
 }
 
-.servicio-slide__foto {
+.hero__foto {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    object-position: 35% center;
+    animation: hero-entrada 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.servicio-slide:hover .servicio-slide__foto,
-.servicio-slide:focus-within .servicio-slide__foto {
-    transform: scale(1.05);
-}
-
-/* Degradé oscuro debajo del texto para que se lea sobre cualquier foto. */
-.servicio-slide__texto {
-    position: absolute;
-    inset: auto 0 0 0;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-    padding: 5rem 1.25rem 1.25rem;
-    background: linear-gradient(to top, rgb(0 0 0 / 0.94) 0%, rgb(0 0 0 / 0.8) 55%, rgb(0 0 0 / 0) 100%);
-    color: #ffffff;
-}
-
-.servicio-slide__titulo {
-    margin: 0;
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.2;
-    color: #ffffff;
-}
-
-.servicio-slide__descripcion {
-    margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.45;
-    color: #e6e6e6;
-}
-
-.servicio-slide__enlace {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-top: 0.25rem;
-    padding: 0 1.1rem;
-    border: 1px solid var(--colorBoton);
-    border-radius: 6px;
-    color: var(--verdeClaroTextos);
-    font-weight: 700;
-    text-decoration: none;
-    transition:
-        background-color 180ms ease,
-        color 180ms ease;
-}
-
-.servicio-slide__enlace:hover {
-    background-color: var(--colorBoton);
-    color: #0a0a0a;
-}
-
-.servicio-slide__enlace:focus-visible,
-.servicios-carrusel__boton:focus-visible {
-    outline: 3px solid #ffffff;
-    outline-offset: 3px;
-}
-
-.servicios-carrusel__controles {
-    display: flex;
-    justify-content: flex-end;
-    gap: 0.75rem;
-    margin-top: 1rem;
-}
-
-.servicios-carrusel__boton {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--colorBoton);
-    border-radius: 50%;
-    background-color: transparent;
-    color: var(--verdeClaroTextos);
-    cursor: pointer;
-    transition:
-        background-color 180ms ease,
-        color 180ms ease,
-        opacity 180ms ease;
-}
-
-.servicios-carrusel__boton:hover:not(:disabled) {
-    background-color: var(--colorBoton);
-    color: #0a0a0a;
-}
-
-.servicios-carrusel__boton:disabled {
-    opacity: 0.35;
-    cursor: default;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .servicio-slide__foto {
-        transition: none;
+@keyframes hero-entrada {
+    from {
+        transform: scale(1.06);
     }
 }
 
-@media (max-width: 700px) {
-    .servicios {
-        padding-block: 3rem;
-    }
-
-    .titulo-servicios {
-        font-size: 2rem;
-    }
+.familia {
+    margin-top: 2rem;
 }
 
-@media (max-width: 575.98px) {
-    .servicios-pista {
-        grid-auto-columns: 82%;
-    }
-}
-
-/* ===================== Preguntas frecuentes (components/FAQ/Faq.jsx) ===================== */
-
-.faq {
-    display: flex;
-    justify-content: center;
-    padding: 4rem 1.25rem;
-    border: 0;
-    border-radius: 0;
-    background-color: var(--colorFondoFaq);
-    font-family: 'Ubuntu', sans-serif;
-    font-weight: 600;
-    scroll-margin-top: 65px;
-}
-
-.faq__contenido {
-    width: min(90%, 1400px);
-    align-items: flex-start;
-}
-
-/* Las clases "accordion-..." son de Bootstrap: se cambian solo dentro de .faq. */
-.faq .accordion {
+.familia__foto,
+.taller__foto {
+    display: block;
     width: 100%;
+    height: auto;
+    border-radius: 6px;
 }
 
-.faq .accordion-item {
-    background-color: var(--colorFondoFaq);
-    color: white;
+.familia__foto {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
 }
 
-.faq .accordion-button {
-    background-color: var(--colorFondo);
-    color: white;
+.familia__titulo {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.05;
 }
 
-.faq .accordion-body {
-    font-weight: 400;
+.familia__texto {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
 }
 
-.faq .accordion-button:hover {
-    background-color: rgb(7, 41, 7);
+.layout-landing .familia__lista {
+    display: block;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
-.faq .accordion-button:not(.collapsed) {
-    background-color: var(--colorFondoFaq);
-    color: rgb(74, 220, 74);
-    box-shadow: none;
+.familia__lista li {
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--lineaClara);
+    font-weight: 500;
 }
 
-.faq .accordion-button:focus-visible {
-    outline: 3px solid var(--verdeClaroTextos);
-    outline-offset: -3px;
-    box-shadow: none;
+.sintomas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3rem;
+    margin: 2rem 0 0;
+}
+
+.sintomas__item {
+    padding: 1.35rem 0;
+    border-top: 1px solid var(--lineaOscura);
+}
+
+.sintomas dt {
+    font-family: var(--fuenteTitulos);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.sintomas dd {
+    margin: 0.35rem 0 0;
+    line-height: 1.5;
+    color: var(--textoClaroSuave);
+}
+
+.layout-landing .pasos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: paso;
+}
+
+.pasos__item {
+    padding-top: 1rem;
+    border-top: 3px solid var(--verdeOscuro);
+    counter-increment: paso;
+}
+
+.pasos__item::before {
+    content: counter(paso);
+    display: block;
+    font-family: var(--fuenteTitulos);
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--verdeOscuro);
+}
+
+.pasos__titulo {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.pasos__texto {
+    margin: 0;
+    line-height: 1.5;
+}
+
+.condiciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
+    margin: 2.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--lineaClara);
+    font-size: 1.15rem;
+}
+
+.taller__foto--ancha {
+    margin-top: 2rem;
+}
+
+.galeria {
+    columns: 3 15rem;
+    column-gap: 1rem;
+    margin-top: 2rem;
+}
+
+.galeria__item {
+    break-inside: avoid;
+    margin: 0 0 1.25rem;
+}
+
+.galeria__item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.galeria__item figcaption {
+    padding-top: 0.5rem;
+    color: var(--textoClaroSuave);
+}
+
+.faq .accordion {
+    --bs-accordion-bg: transparent;
+    --bs-accordion-color: var(--tinta);
+    --bs-accordion-border-color: var(--lineaClara);
+    --bs-accordion-btn-color: var(--tinta);
+    --bs-accordion-btn-bg: transparent;
+    --bs-accordion-btn-padding-x: 0;
+    --bs-accordion-body-padding-x: 0;
+    --bs-accordion-active-color: var(--verdeOscuro);
+    --bs-accordion-active-bg: transparent;
 }
 
 .faq .accordion-header {
     margin: 0;
 }
 
-/* Cambia el color de la flecha */
-.faq .accordion-button::after {
-    filter: invert(1);
+.faq .accordion-button {
+    min-height: 56px;
+    font-family: var(--fuenteTexto);
+    font-size: 1.15rem;
+    font-weight: 600;
+    box-shadow: none;
 }
 
-.faq__titulo {
-    font-family: 'Poppins', sans-serif;
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    /*clamp es para tener una fuente responsive con minimo ideal y max*/
-    font-weight: 900;
-    line-height: 1.05;
-    color: white;
+.faq .accordion-button:focus-visible {
+    outline: 3px solid var(--verdeOscuro);
+    outline-offset: 2px;
 }
 
-.textosFaq {
-    color: var(--verdeClaroTextos);
-    font-family: 'Ubuntu', 'Times New Roman';
-    font-size: small;
+.faq .accordion-body {
+    font-size: 1.05rem;
+}
+
+.contacto {
+    margin: 1.5rem 0;
+    font-style: normal;
+}
+
+.contacto dl {
+    margin: 0;
+}
+
+.contacto dt {
+    color: var(--colorBoton);
     font-weight: 600;
 }
 
-.faq__texto {
-    display: block;
-    margin-bottom: 0.75rem;
-    color: grey;
-    font-size: smaller;
+.contacto dd {
+    margin: 0 0 0.9rem;
+    overflow-wrap: anywhere;
 }
 
-.faq__enlace {
-    font-size: large;
+.contacto a {
+    display: inline-block;
+    padding: 0.65rem 0;
+    margin: -0.65rem 0;
+    color: inherit;
+    text-underline-offset: 3px;
 }
 
-.faq__enlace:hover {
-    color: grey;
-}
-
-/* ===================== Ubicación (components/Mapa/Mapa.jsx) ===================== */
-
-.ubicacion {
-    padding: 4rem 1.25rem;
-    border: 0;
-    border-radius: 0;
-    background-color: var(--colorFondo);
-    color: white;
-    scroll-margin-top: 65px;
-}
-
-.ubicacion__contenido {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 2.5rem;
+.contacto__telefono {
+    display: flex;
     align-items: center;
-    width: min(100%, 1200px);
-    margin: 0 auto;
+    gap: 0.75rem;
 }
 
-.ubicacion__iframe {
+.contacto a.contacto__whatsapp {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -0.65rem 0;
+    padding: 0;
+    border-radius: 50%;
+    background-color: var(--colorBoton);
+    color: #0b0c0d;
+}
+
+.contacto a.contacto__whatsapp:hover {
+    background-color: var(--verdeClaroTextos);
+}
+
+.contacto__whatsapp svg {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.contacto__mapa {
     display: block;
     width: 100%;
     height: 26rem;
     border: 0;
-    border-radius: 10px;
-}
-
-.ubicacion__etiqueta {
-    color: var(--verdeClaroTextos);
-    font-family: 'Ubuntu', sans-serif;
-    font-size: small;
-    font-weight: 600;
-}
-
-.ubicacion__titulo {
-    margin: 0.5rem 0 1rem;
-    font-family: 'Poppins', sans-serif;
-    font-size: clamp(2rem, 4vw, 2.75rem);
-    font-weight: 700;
-    color: white;
-}
-
-.ubicacion__descripcion {
-    margin: 0 0 1.5rem;
-    color: #aaaaaa;
-}
-
-.ubicacion__datos {
-    display: grid;
-    gap: 1rem;
-    margin: 0 0 1.75rem;
-    font-style: normal;
-}
-
-.ubicacion__dato-nombre {
-    color: var(--verdeClaroTextos);
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-transform: uppercase;
-}
-
-.ubicacion__dato-valor {
-    margin: 0.25rem 0 0;
-    color: #e0e0e0;
-}
-
-/* Mismo estilo que el botón "Solicitar turno" de la barra. También lo usa el botón del inicio. */
-.ubicacion__boton {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding: 0.65rem 1.25rem;
-    background-color: var(--colorBoton);
-    color: #0a0a0a;
-    border: 1px solid var(--colorBoton);
     border-radius: 6px;
-    font-family: 'Poppins', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1;
-    text-decoration: none;
-    transition:
-        background-color 180ms ease,
-        color 180ms ease,
-        box-shadow 180ms ease;
 }
 
-.ubicacion__boton:hover {
-    background-color: var(--colorFondo);
-    color: var(--verdeClaroTextos);
-    border-color: var(--colorBoton);
-    box-shadow: 0 0 0 3px rgba(61, 189, 61, 0.15);
-}
-
-.ubicacion__boton:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 3px;
-}
-
-@media (max-width: 900px) {
-    .ubicacion__contenido {
-        grid-template-columns: 1fr;
+@media (max-width: 991.98px) {
+    .seccion,
+    .hero {
+        scroll-margin-top: 0;
     }
 
-    .ubicacion__iframe {
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+    }
+
+    .hero__marco {
+        order: -1;
+        aspect-ratio: 4 / 3;
+        max-height: 55svh;
+        width: 100%;
+    }
+
+    .hero__texto {
+        padding: 2rem 1.25rem 2.5rem;
+    }
+
+    .hero__boton {
+        display: none;
+    }
+
+    .hero__datos {
+        margin-top: 1.5rem;
+    }
+
+    .layout-landing .pasos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contacto__mapa {
         height: 18rem;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .sintomas,
+    .layout-landing .pasos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .galeria {
+        columns: 2;
+        column-gap: 0.75rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__foto {
+        animation: none;
     }
 }
